@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="badge">OPERADOR: SWITCHMAP</div>
+  <h2>🔄 SwitchMap - Cancelar Peticiones Anteriores</h2>
+  
+  <div class="info">
+    <strong>💡 ¿Qué hace SWITCHMAP?</strong><br>
+    El operador <code>switchMap</code> cancela automáticamente la petición anterior cuando llega una nueva.
+    Es ideal para búsquedas donde solo queremos el resultado de la última búsqueda.
+    <br><br>
+    <strong>En este ejemplo:</strong> Escribe el nombre de un Pokemon. Si escribes rápido, verás que las peticiones anteriores se cancelan.
+    <br><br>
+    <strong>Peticiones realizadas:</strong> {{ requestCount }}
+  </div>
+
+  <input 
+    type="text" 
+    [formControl]="searchControl" 
+    placeholder="Escribe el nombre de un Pokemon (ej: pikachu, charizard)"
+  />
+
+  <div *ngIf="loading" class="loading">Buscando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <div *ngIf="pokemon && !loading" class="pokemon-detail">
+    <h3 style="text-align: center; text-transform: capitalize; margin-top: 0;">
+      {{ pokemon.name }} #{{ pokemon.id }}
+    </h3>
+    
+    <div class="pokemon-image">
+      <img [src]="pokemon.sprites.front_default" [alt]="pokemon.name" />
+    </div>
+
+    <div class="types">
+      <span class="type-badge" *ngFor="let type of pokemon.types">
+        {{ type.type.name }}
+      </span>
+    </div>
+
+    <div class="pokemon-stats">
+      <div class="stat-item">
+        <div class="stat-label">Altura</div>
+        <div class="stat-value">{{ pokemon.height / 10 }}m</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-label">Peso</div>
+        <div class="stat-value">{{ pokemon.weight / 10 }}kg</div>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,30 @@
+<div class="layout-container">
+  <div class="header">
+    <h1>🔄 Comparación: Comunicación en Angular</h1>
+    <p class="subtitle">Observables (Reactivo) vs Input/Output (Imperativo)</p>
+  </div>
+  
+  <!-- Sección Reactiva con Observables -->
+  <div class="components-grid">
+    <div class="component-wrapper">
+      <app-left-element-reactive></app-left-element-reactive>
+    </div>
+    <div class="component-wrapper">
+      <app-right-element-reactive></app-right-element-reactive>
+    </div>
+  </div>
+
+  <!-- Sección Imperativa con @Input/@Output -->
+  <div class="components-grid" style="margin-top: 30px;">
+    <div class="component-wrapper">
+      <!-- Event binding: escuchamos el evento dataShared del componente hijo -->
+      <app-left-element (dataShared)="onDataShared($event)"></app-left-element>
+    </div>
+    <div class="component-wrapper">
+      <!-- Property binding: pasamos el valor al componente hijo mediante @Input() -->
+      <app-right-element [sharedData]="sharedData"></app-right-element>
+    </div>
+  </div>
+
+  
+</div>

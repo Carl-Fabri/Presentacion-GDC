@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="badge">OPERADOR: MERGEMAP</div>
+  <h2>⚡ MergeMap - Ejecutar en Paralelo</h2>
+  
+  <div class="info">
+    <strong>💡 ¿Qué hace MERGEMAP?</strong><br>
+    El operador <code>mergeMap</code> ejecuta todas las peticiones en paralelo sin cancelar ninguna.
+    A diferencia de <code>switchMap</code>, mantiene todas las peticiones activas.
+    <br><br>
+    <strong>En este ejemplo:</strong> Cargamos 5 Pokemon en paralelo. Todas las peticiones se ejecutan simultáneamente.
+  </div>
+
+  <button (click)="loadPokemon()">Cargar 5 Pokemon en Paralelo</button>
+
+  <div *ngIf="loading" class="loading">
+    <div>Cargando...</div>
+    <div class="progress" *ngIf="completedRequests > 0">
+      Completadas: {{ completedRequests }} / {{ totalRequests }}
+    </div>
+  </div>
+
+  <div *ngIf="pokemonList.length > 0 && !loading" class="pokemon-grid">
+    <div class="pokemon-card" *ngFor="let pokemon of pokemonList">
+      <img [src]="pokemon.sprites.front_default" [alt]="pokemon.name" />
+      <h4>{{ pokemon.name }} #{{ pokemon.id }}</h4>
+      <div class="types">
+        <span class="type-badge" *ngFor="let type of pokemon.types">
+          {{ type.type.name }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+

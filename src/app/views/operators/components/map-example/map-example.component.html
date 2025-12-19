@@ -1,0 +1,31 @@
+<div class="container">
+  <div class="badge">OPERADOR: MAP</div>
+  <h2>🗺️ Map - Transformar Valores</h2>
+  
+  <div class="info">
+    <strong>💡 ¿Qué hace MAP?</strong><br>
+    El operador <code>map</code> transforma cada valor emitido por el Observable aplicando una función.
+    Es como un <code>Array.map()</code> pero para streams de datos.
+    <br><br>
+    <strong>En este ejemplo:</strong> Usamos <code>map</code> para transformar cada Pokemon y combinar su nombre con su ID en una sola cadena.
+    Primero transformamos el array completo, luego cada elemento dentro del array.
+  </div>
+
+  <button (click)="loadPokemon()" style="width: 100%; padding: 12px; background: white; color: #667eea; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; margin-top: 10px;">
+    Cargar Pokemon
+  </button>
+
+  <div *ngIf="loading" class="loading">Cargando...</div>
+  <div *ngIf="error" style="color: #ff6b6b; padding: 10px; background: rgba(255, 255, 255, 0.2); border-radius: 8px; margin-top: 10px;">
+    {{ error }}
+  </div>
+
+  <div *ngIf="pokemonList.length > 0 && !loading" class="pokemon-list">
+    <div class="pokemon-item" *ngFor="let pokemon of pokemonList">
+      <strong>{{ pokemon.name }}</strong>
+      <div style="font-size: 12px; opacity: 0.8; margin-top: 5px;">ID: {{ pokemon.id }}</div>
+      <div class="combined-name">{{ pokemon.combinedName }}</div>
+    </div>
+  </div>
+</div>
+

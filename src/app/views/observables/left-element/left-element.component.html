@@ -1,0 +1,33 @@
+<div class="container">
+  <div class="badge">IMPERATIVO (Input/Output)</div>
+  <h2>📤 Componente Emisor</h2>
+  
+  <div class="input-group">
+    <label for="dataInput">Ingresa un mensaje para compartir:</label>
+    <input 
+      id="dataInput"
+      type="text" 
+      [(ngModel)]="inputValue" 
+      placeholder="Escribe algo aquí..."
+      (keyup.enter)="shareData()"
+    />
+  </div>
+
+  <button (click)="shareData()" [disabled]="!inputValue.trim()">
+    Compartir Mensaje
+  </button>
+
+  <button (click)="shareRandomValue()" style="margin-top: 10px; background: rgba(255, 255, 255, 0.3); color: white;">
+    Compartir Valor Aleatorio
+  </button>
+
+  <div class="info">
+    <strong>💡 ¿Cómo funciona?</strong><br>
+    Este componente usa <code>Output()</code> con <code>EventEmitter</code> para emitir eventos 
+    al componente padre. Cuando haces clic, llama a <code>this.dataShared.emit()</code>.
+    <br><br>
+    <strong>✅ Ventajas:</strong> Simple, no requiere gestión de suscripciones, fácil de entender.
+    <br><br>
+    <strong>⚠️ Limitaciones:</strong> Requiere componente padre como intermediario, solo comunicación padre-hijo, más código en el template.
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<div class="container">
+  <div class="badge">IMPERATIVO (Input/Output)</div>
+  <h2>📥 Componente Receptor</h2>
+  
+  <div class="value-display" [class.updated]="isUpdated">
+    {{ receivedValue }}
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-value">{{ updateCount }}</span>
+      <span class="stat-label">Actualizaciones</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">{{ valueHistory.length }}</span>
+      <span class="stat-label">En Historial</span>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>💡 ¿Cómo funciona?</strong><br>
+    Este componente recibe datos mediante <code>Input()</code>. Cuando el padre actualiza 
+    <code>sharedData</code>, Angular ejecuta <code>ngOnChanges()</code>.
+    <br><br>
+    <strong>✅ Ventajas:</strong> No requiere suscripciones, detección de cambios automática, menos código.
+    <br><br>
+    <strong>⚠️ Limitaciones:</strong> Solo funciona con relación padre-hijo, requiere componente intermediario, no funciona con componentes hermanos distantes.
+  </div>
+
+  <div class="history" *ngIf="valueHistory.length > 0">
+    <strong style="display: block; margin-bottom: 8px;">Historial de valores:</strong>
+    <div class="history-item" *ngFor="let value of valueHistory; let i = index">
+      {{ i + 1 }}. {{ value }}
+    </div>
+  </div>
+</div>

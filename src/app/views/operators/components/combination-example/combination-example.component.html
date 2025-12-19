@@ -1,0 +1,65 @@
+<div class="container">
+  <div class="badge">OPERADORES DE COMBINACIÓN</div>
+  <h2>🔗 CombineLatest, ForkJoin, Merge</h2>
+  
+  <div class="info">
+    <strong>💡 Operadores de Combinación:</strong><br>
+    Estos operadores te permiten combinar múltiples Observables de diferentes maneras:
+    <br><br>
+    • <code>combineLatest</code>: Emite cuando cualquiera de los observables emite (combina los últimos valores)
+    <br>
+    • <code>forkJoin</code>: Espera a que TODOS los observables completen, luego emite un array con todos los valores
+    <br>
+    • <code>merge</code>: Combina múltiples observables en uno solo, emitiendo valores conforme llegan
+  </div>
+
+  <!-- COMBINELATEST -->
+  <div class="operator-section">
+    <h3>🔄 CombineLatest</h3>
+    <p style="font-size: 13px; opacity: 0.9; margin: 5px 0;">
+      Combina los últimos valores de múltiples observables. Útil cuando necesitas valores que cambian con el tiempo.
+    </p>
+    <div *ngIf="loading.combineLatest" class="loading">Cargando...</div>
+    <div *ngIf="combineLatestData.pokemon1 && combineLatestData.pokemon2 && !loading.combineLatest" class="pokemon-comparison">
+      <div class="pokemon-card">
+        <img [src]="combineLatestData.pokemon1.sprites.front_default" [alt]="combineLatestData.pokemon1.name" />
+        <h4>{{ combineLatestData.pokemon1.name }}</h4>
+      </div>
+      <div class="pokemon-card">
+        <img [src]="combineLatestData.pokemon2.sprites.front_default" [alt]="combineLatestData.pokemon2.name" />
+        <h4>{{ combineLatestData.pokemon2.name }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORKJOIN -->
+  <div class="operator-section">
+    <h3>🍴 ForkJoin</h3>
+    <p style="font-size: 13px; opacity: 0.9; margin: 5px 0;">
+      Espera a que TODAS las peticiones completen antes de emitir. Ideal cuando necesitas todos los datos antes de continuar.
+    </p>
+    <div *ngIf="loading.forkJoin" class="loading">Esperando todas las peticiones...</div>
+    <div *ngIf="forkJoinData.length > 0 && !loading.forkJoin" class="pokemon-comparison">
+      <div class="pokemon-card" *ngFor="let pokemon of forkJoinData">
+        <img [src]="pokemon.sprites.front_default" [alt]="pokemon.name" />
+        <h4>{{ pokemon.name }}</h4>
+      </div>
+    </div>
+  </div>
+
+  <!-- MERGE -->
+  <div class="operator-section">
+    <h3>🔀 Merge</h3>
+    <p style="font-size: 13px; opacity: 0.9; margin: 5px 0;">
+      Combina múltiples observables en uno solo. Los valores se emiten conforme llegan, sin esperar a que todos completen.
+    </p>
+    <div *ngIf="loading.merge" class="loading">Cargando (los valores aparecen conforme llegan)...</div>
+    <div *ngIf="mergeData.length > 0" class="pokemon-comparison">
+      <div class="pokemon-card" *ngFor="let pokemon of mergeData">
+        <img [src]="pokemon.sprites.front_default" [alt]="pokemon.name" />
+        <h4>{{ pokemon.name }}</h4>
+      </div>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,37 @@
+<div class="container">
+  <div class="badge">REACTIVO (Observables)</div>
+  <h2>📥 Componente Receptor</h2>
+  
+  <div class="value-display" [class.updated]="isUpdated">
+    {{ receivedValue }}
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-value">{{ updateCount }}</span>
+      <span class="stat-label">Actualizaciones</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">{{ valueHistory.length }}</span>
+      <span class="stat-label">En Historial</span>
+    </div>
+  </div>
+
+  <div class="info">
+    <strong>💡 ¿Cómo funciona?</strong><br>
+    Este componente se suscribe al <code>Observable</code> del servicio en <code>ngOnInit()</code>. 
+    Cada vez que el servicio emite un valor, la suscripción lo recibe automáticamente.
+    <br><br>
+    <strong>✅ Ventajas:</strong> Comunicación desacoplada, múltiples componentes pueden suscribirse, estado centralizado.
+    <br><br>
+    <strong>⚠️ Limitaciones:</strong> Debe cancelar suscripción en <code>ngOnDestroy()</code>, más complejo para casos simples.
+  </div>
+
+  <div class="history" *ngIf="valueHistory.length > 0">
+    <strong style="display: block; margin-bottom: 8px;">Historial de valores:</strong>
+    <div class="history-item" *ngFor="let value of valueHistory; let i = index">
+      {{ i + 1 }}. {{ value }}
+    </div>
+  </div>
+</div>
+

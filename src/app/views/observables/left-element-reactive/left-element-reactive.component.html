@@ -1,0 +1,34 @@
+<div class="container">
+  <div class="badge">REACTIVO (Observables)</div>
+  <h2>📤 Componente Emisor</h2>
+  
+  <div class="input-group">
+    <label for="dataInput">Ingresa un mensaje para compartir:</label>
+    <input 
+      id="dataInput"
+      type="text" 
+      [(ngModel)]="inputValue" 
+      placeholder="Escribe algo aquí..."
+      (keyup.enter)="shareData()"
+    />
+  </div>
+
+  <button (click)="shareData()" [disabled]="!inputValue.trim()">
+    Compartir Mensaje
+  </button>
+
+  <button (click)="shareRandomValue()" style="margin-top: 10px; background: rgba(255, 255, 255, 0.3); color: white;">
+    Compartir Valor Aleatorio
+  </button>
+
+  <div class="info">
+    <strong>💡 ¿Cómo funciona?</strong><br>
+    Este componente usa un <code>Servicio</code> con <code>BehaviorSubject</code> para emitir valores. 
+    Cuando haces clic, llama a <code>dataSharingService.shareData()</code> que actualiza el observable.
+    <br><br>
+    <strong>✅ Ventajas:</strong> No necesita componente padre, comunicación directa, múltiples suscriptores.
+    <br><br>
+    <strong>⚠️ Limitaciones:</strong> Requiere gestión de suscripciones, posibles memory leaks si no se limpian.
+  </div>
+</div>
+
